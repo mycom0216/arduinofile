@@ -1,12 +1,14 @@
-// 핀 모드와 출력값까지 채우는 미완성 연습 스케치다. pinMode와 digitalWrite는 핀 번호 외에 모드 또는 HIGH/LOW를 요구하므로 이 상태로는 완성된 동작 예제로 볼 수 없다.
+// 가변저항 입력과 RGB LED 출력의 핀 초기화 연습.
+// setup에서 모든 출력 핀에 모드와 초기값을 지정한다. 색 변화는 loop에 직접 작성한다.
 void setup() {
-  pinMode(A0);
-  digitalWrite(9);
-  digitalWrite(10);
-  digitalWrite(11);
+  pinMode(A0, INPUT);
+  pinMode(9, OUTPUT);
+  pinMode(10, OUTPUT);
+  pinMode(11, OUTPUT);
+  digitalWrite(9, LOW);
+  digitalWrite(10, LOW);
+  digitalWrite(11, LOW);
 }
 
 void loop() {
-  
-
 }

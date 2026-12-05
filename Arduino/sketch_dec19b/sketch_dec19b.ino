@@ -7,7 +7,6 @@ int button3 = 7;
 
 
 
-int pinRed = 7;
 
 
 
@@ -15,22 +14,21 @@ int pinRed = 7;
 
 void setup() {
   // 연결 모듈들 -> pinMode
-  pinMode(8, OUTPUT); // 빨간색
-  pinMode(9, OUTPUT); // 파란색
-  pinMode(10, OUTPUT); // 초록색
+  pinMode(pinRed, OUTPUT); // 빨간색
+  pinMode(pinBlue, OUTPUT); // 파란색
+  pinMode(pinGreen, OUTPUT); // 초록색
   pinMode(A0, INPUT); // 가변저항 
-  pinMode(5, INPUT);  // 버튼1
-  pinMode(6, INPUT);  // 버튼2
-  pinMode(7, INPUT);  // 버튼3
+  pinMode(button1, INPUT);  // 버튼1
+  pinMode(button2, INPUT);  // 버튼2
+  pinMode(button3, INPUT);  // 버튼3
   Serial.begin(9600); // 9600 : Baud rate
 }
 
-int pinNum = 0;
 
 void loop() {
-  int btn1 = digitalRead(5);
-  int btn2 = digitalRead(6);
-  int btn3 = digitalRead(7);
+  int btn1 = digitalRead(button1);
+  int btn2 = digitalRead(button2);
+  int btn3 = digitalRead(button3);
 
   int sensorValue = analogRead(A0); 
   
@@ -40,26 +38,29 @@ void loop() {
   int mapValue = map(sensorValue, 0, 1023, 0, 255);
   // 0 ~ 255 해상도 : 8bit
 
+  // 키를 놓으면 직전에 골랐던 채널을 다시 켜지 않는다.
+  int pinNum = -1;
   if(btn1 == 1){
-    pinNum = 8;
+    pinNum = pinRed;
   }else{
-    analogWrite(8,0);
+    analogWrite(pinRed, 0);
   }
 
   if(btn2 == 1){
-    pinNum = 9;
+    pinNum = pinBlue;
   }else{
-    analogWrite(9,0);
+    analogWrite(pinBlue, 0);
   }
 
   if(btn3 == 1){
-    pinNum = 10;
+    pinNum = pinGreen;
   }else{
-    analogWrite(10,0);
+    analogWrite(pinGreen, 0);
   }
 
   // 세 버튼을 차례로 확인하므로 동시에 누르면 아래쪽에서 마지막으로 선택한 핀 번호가 남는다. 이 코드는 세 채널에 같은 밝기를 동시에 적용하지 않는다.
-  analogWrite(pinNum, mapValue);
+  // 밝기가 부드럽게 변하려면 실제 보드에서 PWM을 지원하는 핀에 연결해야 한다.
+  if (pinNum >= 0) analogWrite(pinNum, mapValue);
 
   delay(10);
 
