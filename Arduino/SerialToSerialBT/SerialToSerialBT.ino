@@ -31,6 +31,7 @@ void loop() {
     // 핸드폰 -> 시리얼 모니터
     char c = SerialBT.read();
 
+    // 직렬 브리지 예제에 추가된 LED 처리다. 휴대폰에서 받은 문자 '1'/'0'만 핀 상태를 바꾸고 수신한 문자는 아래에서 그대로 직렬 모니터에도 보낸다.
     if(c == '1'){
       digitalWrite(ledPin,1);
     }else if(c == '0'){

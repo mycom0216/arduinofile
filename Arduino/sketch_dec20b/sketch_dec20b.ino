@@ -18,8 +18,10 @@ void loop() {
   int duration = pulseIn(ECHO, HIGH);
   // -> duraion에 저장!!
   // 4. 시간-거리-속력 공식을 통해 거리 계산!!
+  // ECHO에서 읽은 값은 소리가 물체까지 갔다가 돌아오는 왕복 시간이다. 센티미터 단위로 환산한 다음 2로 나누어 편도 거리를 구한다.
   int distance = duration / 29.1 / 2;
 
+  // 5~500cm만 표시하고 그중 20cm 이하에서만 소리를 낸다. 거리 유효 범위와 경보 기준이 서로 다른 조건이다.
   if(distance >= 5 && distance <= 500){
     Serial.print(distance);
     Serial.println("cm");

@@ -8,11 +8,13 @@ void setup() {
 void loop() {
   DynamicJsonBuffer jsonBuffer;
   JsonObject& root = jsonBuffer.parseObject(result);
+  // 먼저 최상위 객체의 배열을 꺼내고 그 안에서 도시별 객체를 인덱스로 고른다. contry는 철자가 아쉽더라도 입력 JSON과 동일해야 조회된다.
   JsonArray& contry = root["contry"];
 
   JsonObject& gwangju = contry[0];
   JsonObject& london = contry[1];
 
+  // 날씨는 문자열로, 기온은 정수로 꺼내는 예다. 현재 입력은 고정된 예제이며 외부 입력에 적용하려면 배열 길이와 필드 타입을 검사해야 한다.
   String weather = gwangju["weather"];
   int temp = gwangju["temp"];
   Serial.print("날씨 : ");

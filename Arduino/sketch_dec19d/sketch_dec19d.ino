@@ -8,6 +8,8 @@ void setup() {
 
 void loop() {
   // tone(핀번호, 진동수, 지속시간)
+  // 같은 인덱스의 tones는 주파수, beats는 해당 단계의 대기 시간을 정하는 숫자다. beats 배열 길이를 기준으로 tones도 읽으므로 두 배열의 인덱스가 대응해야 한다.
+  // 현재 beats의 저장 타입이 int이므로 2.5처럼 분수 박자를 적은 부분은 C++ 목록 초기화에서 축소 변환 문제를 일으킬 수 있다.
   for(int i = 0; i<sizeof(beats)/sizeof(int); i++){
    tone(piezo, tones[i]);
     delay(tempo/2*beats[i]);

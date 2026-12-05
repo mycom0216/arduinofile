@@ -36,6 +36,7 @@ void loop() {
   
   // 0 ~ 1023 해상도 : 10bit
 
+  // 가변저항 ADC의 0~1023 범위를 PWM의 0~255로 선형 변환한다. 이후 버튼이 어떤 RGB 채널에 그 밝기를 적용할지 고른다.
   int mapValue = map(sensorValue, 0, 1023, 0, 255);
   // 0 ~ 255 해상도 : 8bit
 
@@ -57,6 +58,7 @@ void loop() {
     analogWrite(10,0);
   }
 
+  // 세 버튼을 차례로 확인하므로 동시에 누르면 아래쪽에서 마지막으로 선택한 핀 번호가 남는다. 이 코드는 세 채널에 같은 밝기를 동시에 적용하지 않는다.
   analogWrite(pinNum, mapValue);
 
   delay(10);
