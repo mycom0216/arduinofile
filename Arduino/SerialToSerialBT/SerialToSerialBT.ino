@@ -21,6 +21,8 @@ void setup() {
   Serial.println("The device started, now you can pair it with bluetooth!");
 }
 
+// USB 시리얼에서 읽은 바이트는 블루투스로 보내고, 블루투스에서 받은 바이트는 PC 시리얼에도 표시합니다.
+// LED는 ASCII 문자 '1'과 '0'에 반응합니다. 숫자 바이트 1, 0이나 줄바꿈은 같은 명령이 아닙니다.
 void loop() {
   if (Serial.available()) {
     // 시리얼 모니터 -> 핸드폰
